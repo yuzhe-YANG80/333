@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>碳足迹小程序</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>蔬果溯源 · 二维码工具</title>
   <!-- 引入 Google Fonts 提升字体质感 -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-  <!-- 简单的图标库 (Font Awesome 6 免费 CDN) 增加视觉细节 -->
+  <!-- Font Awesome 6 (免费图标库) 增加清凉细节 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
@@ -17,115 +17,147 @@
 
     body {
       font-family: 'Inter', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-      background: linear-gradient(145deg, #e0f2e9 0%, #c8e6df 100%);
+      background: linear-gradient(145deg, #d4eaff 0%, #b3d9ff 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
       position: relative;
+      color: #0b2b4a;
     }
 
-    /* 装饰性动态背景圆 (柔和光晕) */
+    /* 清凉新奇的光晕层 — 流动的蓝色极光感 */
     body::before {
       content: '';
       position: fixed;
-      top: -20%;
-      left: -10%;
-      width: 80%;
-      height: 80%;
-      background: radial-gradient(circle, rgba(165, 214, 167, 0.4) 0%, rgba(200, 230, 201, 0) 70%);
+      top: -15%;
+      left: -5%;
+      width: 85%;
+      height: 85%;
+      background: radial-gradient(circle at 20% 30%, rgba(0, 180, 255, 0.25) 0%, rgba(100, 210, 255, 0.05) 60%, transparent 80%);
       border-radius: 50%;
       z-index: 0;
       pointer-events: none;
+      filter: blur(35px);
+      animation: floatGlow 14s infinite alternate ease-in-out;
     }
 
     body::after {
       content: '';
       position: fixed;
-      bottom: -15%;
-      right: -10%;
-      width: 70%;
-      height: 70%;
-      background: radial-gradient(circle, rgba(129, 199, 132, 0.3) 0%, rgba(200, 230, 201, 0) 70%);
+      bottom: -10%;
+      right: -5%;
+      width: 75%;
+      height: 75%;
+      background: radial-gradient(circle at 80% 80%, rgba(70, 150, 255, 0.25) 0%, rgba(0, 200, 255, 0.08) 50%, transparent 80%);
       border-radius: 50%;
       z-index: 0;
       pointer-events: none;
+      filter: blur(40px);
+      animation: floatGlow 16s infinite alternate-reverse ease-in-out;
     }
 
-    /* 主卡片 - 毛玻璃效果 + 优雅圆角 */
+    @keyframes floatGlow {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translate(-3%, 2%) scale(1.05);
+        opacity: 0.9;
+      }
+    }
+
+    /* 主卡片 — 超透玻璃 + 冰蓝色调 */
     .qr-card {
       position: relative;
-      z-index: 2;
-      max-width: 600px;
+      z-index: 10;
+      max-width: 620px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(12px);
-      border-radius: 3rem;
-      box-shadow: 0 25px 45px -12px rgba(0, 32, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.02);
-      padding: 2.5rem 2rem 3rem;
-      transition: transform 0.2s ease, box-shadow 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-radius: 3.5rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 70, 150, 0.3),
+                  0 4px 12px rgba(0, 20, 60, 0.08),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      padding: 2.5rem 2.2rem 3rem;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1), box-shadow 0.4s ease;
+      border: 1px solid rgba(140, 210, 255, 0.4);
       text-align: center;
     }
 
     .qr-card:hover {
-      box-shadow: 0 30px 50px -18px rgba(40, 90, 40, 0.3);
-      transform: translateY(-4px);
+      box-shadow: 0 40px 60px -22px #0077be60, 0 8px 20px -6px #1e3a8a30, inset 0 0 0 1px rgba(255,255,255,0.5);
+      transform: translateY(-6px);
     }
 
-    /* 头部图标 + 标题区域 */
+    /* 图标容器 — 冷蓝渐变 + 玻璃高光 */
     .icon-wrapper {
-      background: linear-gradient(135deg, #2e7d32, #1b5e20);
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 1.2rem;
+      background: linear-gradient(145deg, #0a4c7e, #1e6ab3);
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 1.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 2rem;
-      box-shadow: 0 12px 18px -8px rgba(30, 70, 30, 0.3);
+      border-radius: 2.2rem;
+      box-shadow: 0 18px 24px -12px #0a3a60, 0 2px 6px rgba(0,0,0,0.05), inset 0 2px 4px rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: box-shadow 0.2s;
     }
 
     .icon-wrapper i {
-      font-size: 3.2rem;
-      color: white;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+      font-size: 3.5rem;
+      color: #e1f3ff;
+      filter: drop-shadow(0 4px 6px #002b4e40);
+      text-shadow: 0 2px 8px rgba(0,120,255,0.6);
     }
 
+    /* 主标题 — 冰蓝渐变 */
     h1 {
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       font-weight: 700;
-      background: linear-gradient(120deg, #1f4f2b, #2e7d32);
+      background: linear-gradient(135deg, #035c8f, #1e88e5, #26c6da);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
       margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0,160,255,0.2);
     }
 
     .sub {
-      color: #4a6741;
+      color: #1a4e7a;
       font-weight: 500;
       font-size: 1rem;
-      background: rgba(100, 140, 80, 0.15);
+      background: rgba(70, 160, 255, 0.15);
       display: inline-block;
-      padding: 0.25rem 1rem;
-      border-radius: 40px;
-      backdrop-filter: blur(2px);
-      margin-bottom: 2rem;
+      padding: 0.35rem 1.4rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      margin-bottom: 2.2rem;
+      border: 0.5px solid rgba(100, 190, 255, 0.3);
+      box-shadow: inset 0 1px 4px white;
     }
 
-    /* 按钮容器 — 优雅间距与响应式 */
+    .sub i {
+      color: #0284c7;
+      margin-right: 4px;
+    }
+
+    /* 按钮组 — 响应式与呼吸感 */
     .button-group {
       display: flex;
       flex-wrap: wrap;
       gap: 1.5rem;
       justify-content: center;
-      margin: 2rem 0 1rem;
+      margin: 2.2rem 0 1.5rem;
     }
 
-    /* 现代按钮设计 — 同时适用于 <a> 链接 */
+    /* 按钮基础 — 冰感玻璃 */
     .btn {
       flex: 1;
       min-width: 180px;
@@ -133,141 +165,196 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 1rem 1.8rem;
-      font-size: 1.1rem;
+      padding: 1rem 2rem;
+      font-size: 1.15rem;
       font-weight: 600;
       border: none;
       border-radius: 60px;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      background: white;
-      color: #2e5c2a;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
-      backdrop-filter: blur(2px);
-      letter-spacing: 0.3px;
-      text-decoration: none; /* 移除下划线 */
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #075a8b;
+      box-shadow: 0 6px 14px rgba(0, 60, 120, 0.08), 0 1px 3px rgba(0,0,0,0.02), inset 0 1px 0 #ffffffcc;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      border: 1px solid rgba(70, 170, 255, 0.3);
     }
 
     .btn i {
-      font-size: 1.3rem;
-      transition: transform 0.2s ease;
+      font-size: 1.35rem;
+      transition: transform 0.25s ease, filter 0.2s;
+      filter: drop-shadow(0 2px 2px rgba(0,100,200,0.2));
     }
 
-    /* 生成按钮专属渐变色 */
+    /* 生成按钮 — 深海蓝渐变 + 冰光 */
     .btn-generate {
-      background: linear-gradient(105deg, #2e7d32, #1f5e23);
+      background: linear-gradient(115deg, #0a5f9e, #1a73c4);
       color: white;
-      box-shadow: 0 8px 18px -6px #1f5e2360;
-      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 14px 22px -10px #0a4c7e, 0 1px 0 inset #7ac4ff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .btn-generate:hover {
-      background: linear-gradient(105deg, #1f5e23, #154f19);
-      transform: scale(1.02);
-      box-shadow: 0 14px 22px -10px #1b4e1f;
+      background: linear-gradient(115deg, #0e6bb3, #1f85d5);
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 22px 28px -16px #005a9c, 0 0 0 2px rgba(0, 180, 255, 0.2), inset 0 1px 2px #b3e0ff;
     }
 
     .btn-generate:hover i {
-      transform: rotate(3deg) scale(1.05);
+      transform: rotate(4deg) scale(1.08);
+      filter: drop-shadow(0 0 6px #a3d8ff);
     }
 
-    /* 扫描按钮清新风格 */
+    /* 扫描按钮 — 极光白蓝 */
     .btn-scan {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(60, 100, 50, 0.25);
-      color: #1e4a2a;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(40, 140, 255, 0.45);
+      color: #065282;
     }
 
     .btn-scan:hover {
-      background: white;
-      border-color: #2e7d32;
-      transform: scale(1.02);
-      box-shadow: 0 12px 20px -12px rgba(30, 80, 30, 0.3);
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #3b9eff;
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 18px 24px -14px #1a6ab0, 0 0 0 3px rgba(0, 150, 255, 0.1), inset 0 1px 4px white;
     }
 
     .btn-scan:hover i {
-      transform: translateX(2px) scale(1.05);
+      transform: translateX(3px) scale(1.05);
+      color: #0077be;
     }
 
     .btn:active {
       transform: scale(0.97);
+      box-shadow: 0 6px 10px -4px #02457a;
     }
 
-    /* 提示小彩蛋/辅助信息 */
+    /* 辅助标签 — 清凉微标签 */
     .feature-tip {
-      margin-top: 2.5rem;
-      padding-top: 1rem;
+      margin-top: 2.8rem;
+      padding-top: 1.3rem;
       font-size: 0.85rem;
-      color: #4b6b3e;
-      border-top: 1px dashed rgba(70, 110, 60, 0.25);
+      color: #1f5985;
+      border-top: 1.5px dashed rgba(0, 130, 200, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .feature-tip span {
-      background: rgba(70, 110, 60, 0.1);
-      padding: 6px 12px;
-      border-radius: 30px;
+      background: rgba(0, 140, 255, 0.08);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 40px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-weight: 500;
+      border: 0.5px solid rgba(70, 170, 255, 0.25);
+      box-shadow: inset 0 1px 4px white;
+      color: #02457a;
     }
 
     .feature-tip i {
-      font-size: 0.8rem;
-      opacity: 0.8;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      color: #1e88e5;
     }
 
-    /* 响应式: 手机屏幕适配 */
+    /* 新奇点缀：卡片上的微光波纹 (纯装饰) */
+    .qr-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 3.5rem;
+      padding: 2px;
+      background: radial-gradient(circle at 30% 20%, rgba(0, 210, 255, 0.3), transparent 70%);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* 响应式适配 */
     @media (max-width: 520px) {
       .qr-card {
-        padding: 1.8rem 1.5rem 2.2rem;
-        border-radius: 2rem;
+        padding: 2rem 1.5rem 2.5rem;
+        border-radius: 2.5rem;
       }
       .btn {
         min-width: 140px;
-        padding: 0.85rem 1.2rem;
+        padding: 0.9rem 1.4rem;
         font-size: 1rem;
       }
       .icon-wrapper {
-        width: 70px;
-        height: 70px;
+        width: 72px;
+        height: 72px;
+        border-radius: 1.8rem;
       }
       .icon-wrapper i {
-        font-size: 2.6rem;
+        font-size: 3rem;
       }
       h1 {
-        font-size: 1.8rem;
+        font-size: 1.9rem;
       }
       .button-group {
         gap: 1rem;
       }
+      .feature-tip {
+        gap: 8px;
+      }
     }
 
+    @media (max-width: 380px) {
+      .btn {
+        min-width: 130px;
+        padding: 0.8rem 1rem;
+      }
+    }
+
+    /* 焦点可见 */
     .btn:focus-visible {
-      outline: 2px solid #2e7d32;
-      outline-offset: 2px;
+      outline: 3px solid #3b9eff;
+      outline-offset: 3px;
+    }
+
+    /* 增加一个小小雪花/冰晶动画 (新奇细节) */
+    .snowflake {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.3);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
     }
   </style>
 </head>
 <body>
+  <!-- 纯粹装饰性的漂浮冰晶（提升清凉新奇感） -->
+  <div class="snowflake" style="top: 12%; left: 8%; font-size: 1.8rem; opacity: 0.3; transform: rotate(10deg);">❄️</div>
+  <div class="snowflake" style="bottom: 15%; right: 12%; font-size: 2.2rem; opacity: 0.25; transform: rotate(-5deg);">❄️</div>
+  <div class="snowflake" style="top: 30%; right: 5%; font-size: 1.4rem; opacity: 0.2;">✨</div>
+
   <div class="qr-card">
-    <!-- 动态图标区 -->
+    <!-- 动态图标区 — 二维码 + 冰蓝光效 -->
     <div class="icon-wrapper">
       <i class="fas fa-qrcode"></i>
     </div>
     
-    <h1>欢迎使用碳足迹小程序</h1>
+    <h1>欢迎使用蔬果溯源小程序</h1>
     <div class="sub">
-      <i class="fas fa-leaf" style="font-size: 0.8rem;"></i> 轻量 · 极速 · 纯净
+      <i class="fas fa-snowflake"></i> 实用 · 极速 · 绿色 <i class="fas fa-droplet" style="margin-left: 6px;"></i>
     </div>
 
-    <!-- 双按钮核心功能：修改为超链接，分别指向指定的 GitHub Pages 地址 -->
+    <!-- 核心功能：双按钮超链接 (指向指定 GitHub Pages) -->
     <div class="button-group">
       <a href="https://yuzhe-yang80.github.io/YYZ/" target="_blank" rel="noopener noreferrer" class="btn btn-generate">
         <i class="fas fa-plus-circle"></i> 生成二维码
@@ -276,19 +363,23 @@
         <i class="fas fa-camera"></i> 扫描二维码
       </a>
     </div>
-
-    <!-- 优雅的提示区 (纯视觉装饰) -->
-    <div class="feature-tip">
-      <span><i class="fas fa-magic"></i> 点击即用</span>
-      <span><i class="fas fa-shield-alt"></i> 本地优先</span>
-      <span><i class="fas fa-sync-alt"></i> 快速响应</span>
-    </div>
   </div>
 
   <script>
-    // 控制台输出优雅启动信息（保留纯净提示，移除原有交互代码）
-    console.log('🌿 二维码工具已启动 | 按钮已转为超链接，分别指向 YYZ 和 444 项目页');
+    (function() {
+      // 控制台输出清凉新奇风格启动提示 (保留原有意涵)
+      console.log('❄️🌊 冰蓝碳迹 · 二维码工具已启动 | 生成 → YYZ  |  扫描 → 444');
+      console.log('💧 风格: 蓝色清凉新奇 · 玻璃态 · 流动光效');
+      
+      // 附加小彩蛋: 根据时间显示不同问候 (新奇细节)
+      const hour = new Date().getHours();
+      let greet = '🌿';
+      if (hour < 12) greet = '☀️ 晨光蓝调';
+      else if (hour < 18) greet = '💎 午后冰蓝';
+      else greet = '🌙 夜幕极光';
+      console.log(`%c ${greet} · 碳足迹 · 清凉随行`, 'background: #0a4c7e; color: #b3e4ff; padding: 2px 8px; border-radius: 20px; font-weight: 500;');
+    })();
   </script>
-  <!-- 保留波纹效果的 CSS 定义，但由于按钮已改为链接且无需动画，可选择保留但不影响使用 -->
+  <!-- 注：所有交互风格均采用冰蓝/玻璃质感，保留原始双链接功能 -->
 </body>
 </html>
